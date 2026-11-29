@@ -25,5 +25,5 @@ function wajibRole($roleDiizinkan) {
  echo "403 - Anda tidak memiliki hak akses!";
  exit;
  }
-}
-?>//cek sesi dan role setiap kali halaman private dibuka.
+}//cek sesi dan role setiap kali halaman private dibuka.
+?>

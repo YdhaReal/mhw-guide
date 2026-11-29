@@ -236,6 +236,14 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
                   <p>Tambah Build / Data</p>
                 </a>
               </li>
+
+              <!-- Menu Tambah Data (Build / Monster) -->
+              <li class="nav-item">
+                <a href="index.php?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
+                  <i class="nav-icon bi bi-plus-circle"></i>
+                  <p>Guild Bulletin</p>
+                </a>
+              </li>
             </ul>
           </nav>
         </div>

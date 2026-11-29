@@ -12,18 +12,18 @@ switch ($page) {
         }
         break;
 
-    case 'pengumuman':
-        if (file_exists("pengumuman.php")) {
-            include "pengumuman.php";
+    case 'guild-bulletin':
+        if (file_exists("guild-bulletin.php")) {
+            include "guild-bulletin.php";
         } else {
-            echo "<div class='alert alert-warning'>File pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File guild-bulletin.php belum ada.</div>";
         }
         break;
-    case 'tambah_pengumuman':
-        if (file_exists("tambah_pengumuman.php")) {
-            include "tambah_pengumuman.php";
+    case 'form-bulletin':
+        if (file_exists("form-bulletin.php")) {
+            include "form-bulletin.php";
         } else {
-            echo "<div class='alert alert-warning'>File tambah_pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File form-bulletin.php belum ada.</div>";
         }
         break;
     case 'edit-pengumuman':

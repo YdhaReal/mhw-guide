@@ -1,7 +1,7 @@
 <script>
 function konfirmasi(id) {
   if (confirm("Apakah data akan dihapus?") == true) {
-    window.location.assign("./?page=hapus-guild-bulletin&id=" + id);
+    window.location.assign("./?page=del-bulletin&id=" + id);
   }
 }
 </script>
@@ -92,7 +92,7 @@ $tcari = $_POST['tcari'] ?? '';
                     <tr class="text-warning">
                       <th style="width: 70px;">No</th>
                       <th>Judul Bulletin</th> 
-                      <th style="width: 190px;" class="text-center">Opsi</th>
+                      <th style="width: 245px;" class="text-center">Opsi</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -113,7 +113,10 @@ $tcari = $_POST['tcari'] ?? '';
                         <td>{$n}</td>
                         <td class='fw-medium text-light'>{$judul}</td>
                         <td class='text-center'>
-                          <a href='./?page=edit-guild-bulletin&id={$id}' class='btn btn-sm btn-warning text-dark me-1'>
+                        <a href='./?page=detail-bulletin&id={$id}'class='btn btn-sm btn-info text-white me-1' title='Lihat Detail & Tanggapan'>
+                        <i class='fas fa-eye'></i> Detail
+                        </a>
+                          <a href='./?page=edit-bulletin&id={$id}' class='btn btn-sm btn-warning text-dark me-1'>
                             <i class='fas fa-edit'></i> Edit
                           </a>
                           <a href='javascript:konfirmasi({$id})' class='btn btn-sm btn-danger'>

@@ -2,14 +2,14 @@
 $page=$_GET['page']??'dashboard';
 
 switch ($page) {
-	case 'pengumuman':
-		require_once __DIR__ .'/pengumuman.php';
+	case 'guild-bulletin':
+		require_once __DIR__ .'/guild-bulletin.php';
 		break;
-	case 'detail-pengumuman':
-		require_once __DIR__ .'/detail-pengumuman.php';
+	case 'detail-bulletin':
+		require_once __DIR__ .'/detail-bulletin.php';
 		break;
-	case 'tanggapan-mahasiswa':
-		require_once __DIR__ .'/tanggapan-mahasiswa.php';
+	case 'tanggapan-hunter':
+		require_once __DIR__ .'/tanggapan-hunter.php';
 		break;
 	
 	default:

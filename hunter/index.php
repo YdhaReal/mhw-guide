@@ -1,15 +1,14 @@
 <?php
+error_reporting(0);
 session_start();
+date_default_timezone_set("Asia/Jakarta");
+
 require_once "../auth.php";
+wajibRole(['hunter']);
 
-// Cek apakah sudah login dan rolenya benar-benar hunter
-if (!isset($_SESSION['login']) || $_SESSION['login'] !== true || $_SESSION['role'] !== 'hunter') {
-    // Kalau belum atau salah role, tendang balik ke halaman login utama
-    header("Location: ../index.php");
-    exit;
-}
+require_once "../config.php";//hanya ditulis sekali, pada index, yang lain gak atau ketika dibuka langsung lewat url
+$db = new Database();
 
-// Tangkap parameter page untuk routing dinamis
 $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
 ?>
 <!doctype html>
@@ -222,7 +221,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
 
               <!-- Menu Pengumuman / Panduan -->
               <li class="nav-item">
-                <a href="./?page=pengumuman" class="nav-link <?php echo ($page == 'pengumuman') ? 'active' : ''; ?>">
+                <a href="./?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-megaphone"></i>
                   <p>Berita & Pengumuman</p>
                 </a>

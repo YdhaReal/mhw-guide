@@ -26,25 +26,25 @@ switch ($page) {
             echo "<div class='alert alert-warning'>File form-bulletin.php belum ada.</div>";
         }
         break;
-    case 'edit-pengumuman':
-        if (file_exists("edit-pengumuman.php")) {
-            include "edit-pengumuman.php";
+    case 'edit-bulletin':
+        if (file_exists("edit-bulletin.php")) {
+            include "edit-bulletin.php";
         } else {
-            echo "<div class='alert alert-warning'>File edit-pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File edit-bulletin.php belum ada.</div>";
         }
         break;
-    case 'hapus-pengumuman':
-        if (file_exists("hapus-pengumuman.php")) {
-            include "hapus-pengumuman.php";
+    case 'del-bulletin':
+        if (file_exists("del-bulletin.php")) {
+            include "del-bulletin.php";
         } else {
-            echo "<div class='alert alert-warning'>File hapus-pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File del-bulletin.php belum ada.</div>";
         }
         break;
-         case 'detail-pengumuman':
-        if (file_exists("detail-pengumuman.php")) {
-            include "detail-pengumuman.php";
+         case 'detail-bulletin':
+        if (file_exists("detail-bulletin.php")) {
+            include "detail-bulletin.php";
         } else {
-            echo "<div class='alert alert-warning'>File detail-pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File detail-bulletin.php belum ada.</div>";
         }
         break;
 

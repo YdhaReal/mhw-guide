@@ -6,7 +6,7 @@ date_default_timezone_set("Asia/Jakarta");
 require_once "../auth.php";
 wajibRole(['contributor']);
 
-require_once "../config.php";
+require_once "../config.php";//hanya ditulis sekali, pada index, yang lain gak atau ketika dibuka langsung lewat url
 $db = new Database();
 
 $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
@@ -132,7 +132,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
             action="index.php"
             method="GET"
           >
-            <input type="hidden" name="page" value="pengumuman">
+            <input type="hidden" name="page" value="guild-bulletin">
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <div class="navbar-search-field">
               <input

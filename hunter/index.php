@@ -126,31 +126,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
         <!--begin::Container-->
         <div class="container-fluid">
 
-          <!--begin::Navbar Search-->
-          <form
-            class="navbar-search d-none d-xl-block ms-3"
-            role="search"
-            action="index.php"
-            method="GET"
-          >
-            <input type="hidden" name="page" value="pengumuman">
-            <label for="navbar-search-input" class="visually-hidden">Search</label>
-            <div class="navbar-search-field">
-              <input
-                type="search"
-                id="navbar-search-input"
-                name="q"
-                class="form-control"
-                placeholder="Cari build atau monster..."
-                value="<?= htmlspecialchars($_GET['q'] ?? ''); ?>"
-                autocomplete="off"
-              />
-              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </button>
-            </div>
-          </form>
-          <!--end::Navbar Search-->
+    
 
           <!--begin::End Navbar Links-->
           <ul class="navbar-nav ms-auto">
@@ -224,6 +200,19 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
                 <a href="./?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-megaphone"></i>
                   <p>Berita & Pengumuman</p>
+                </a>
+              </li>
+              <!-- Panduan Berburu -->
+               <li class="nav-item">
+                <a href="./?page=panduan-berburu" class="nav-link <?php echo ($page == 'panduan-berburu') ? 'active' : ''; ?>">
+                  <i class="nav-icon bi bi-megaphone"></i>
+                  <p>Panduan Berburu</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="./?page=rekomendasi-build" class="nav-link <?php echo ($page == 'rekomendasi-build') ? 'active' : ''; ?>">
+                  <i class="nav-icon bi bi-megaphone"></i>
+                  <p>Rekomendasi Build</p>
                 </a>
               </li>
             </ul>

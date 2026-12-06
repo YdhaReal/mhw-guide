@@ -24,7 +24,7 @@ $tcari = $_POST['tcari'] ?? '';
         <div class="col-sm-6">
           <nav aria-label="breadcrumb">
             <ol class="breadcrumb float-sm-end mb-0">
-              <li class="breadcrumb-item"><a href="./" class="text-decoration-none">Research Base</a></li>
+              <li class="breadcrumb-item"><a href="./" class="text-decoration-none">Dashboard Guild</a></li>
               <li class="breadcrumb-item active" aria-current="page">Guild Bulletin</li>
             </ol>
           </nav>

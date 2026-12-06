@@ -16,37 +16,67 @@
             </div>
         </div>
     </div>
+    <?php
+    $totalPanduan = 0;
+    $totalBuild = 0;
 
-    <!-- Kotak Informasi / Fitur Cepat -->
-    <div class="row">
-        <div class="col-lg-6 col-12">
-            <div class="small-box text-bg-dark border border-secondary shadow-sm" style="border-left: 5px solid #f39c12 !important;">
-                <div class="inner">
-                    <h3>Panduan</h3>
-                    <p>Lihat Arsip Berita & Taktik Guild</p>
-                </div>
-                <div class="icon text-warning opacity-25">
-                    <i class="fas fa-book-open"></i>
-                </div>
-                <a href="index.php?page=pengumuman" class="small-box-footer link-light link-underline-opacity-0 bg-secondary bg-opacity-25 p-2 d-block text-center">
-                    Buka Arsip <i class="fas fa-arrow-circle-right ms-1"></i>
-                </a>
+    if (isset($db) && is_object($db)) {
+        $resPanduan = $db->sql("SELECT COUNT(*) AS total FROM panduan_berburu");
+    if (!empty($resPanduan)) {
+        $totalPanduan = (int) ($resPanduan[0]['total'] ?? count($resPanduan));
+    }
+    $resBuild = $db->sql("SELECT COUNT(*) AS total FROM rekomendasi_build");
+    if (!empty($resBuild)) {
+        $totalBuild = (int) ($resBuild[0]['total'] ?? count($resBuild));
+    }
+}
+$sesiHunter = $_SESSION['user'] ?? '';
+?>
+
+<!-- Kotak Informasi / Fitur Cepat -->
+<div class="row g-3">
+    <div class="col-lg-4 col-md-6 col-12">
+        <div class="small-box text-bg-dark border border-secondary shadow-sm" style="border-left: 5px solid #f39c12 !important;">
+            <div class="inner">
+                <h3><?= $totalPanduan ?></h3>
+                <p>Panduan Berburu & Taktik</p>
             </div>
+            <div class="icon text-warning opacity-25">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <a href="index.php?page=panduan-berburu" class="small-box-footer link-light link-underline-opacity-0 bg-secondary bg-opacity-25 p-2 d-block text-center">
+                Buka Panduan <i class="fas fa-arrow-circle-right ms-1"></i>
+            </a>
         </div>
+    </div>
 
-        <div class="col-lg-6 col-12">
-            <div class="small-box text-bg-dark border border-secondary shadow-sm" style="border-left: 5px solid #3498db !important;">
-                <div class="inner">
-                    <h3>Status</h3>
-                    <p>Akses Pembaca / Hunter Terverifikasi</p>
-                </div>
-                <div class="icon text-primary opacity-25">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <span class="small-box-footer bg-secondary bg-opacity-25 p-2 d-block text-center text-muted">
-                    Ready for Hunt
-                </span>
+    <div class="col-lg-4 col-md-6 col-12">
+        <div class="small-box text-bg-dark border border-secondary shadow-sm" style="border-left: 5px solid #e67e22 !important;">
+            <div class="inner">
+                <h3><?= $totalBuild ?></h3>
+                <p>Rekomendasi Build & Gear</p>
             </div>
+            <div class="icon text-warning opacity-25">
+                <i class="fas fa-shield-alt"></i>
+            </div>
+            <a href="index.php?page=rekomendasi-build" class="small-box-footer link-light link-underline-opacity-0 bg-secondary bg-opacity-25 p-2 d-block text-center">
+                Buka Rekomendasi Build <i class="fas fa-arrow-circle-right ms-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-4 col-md-12 col-12">
+        <div class="small-box text-bg-dark border border-secondary shadow-sm" style="border-left: 5px solid #3498db !important;">
+            <div class="inner">
+                <h3>Ready</h3>
+                <p>Akses Hunter Terverifikasi</p>
+            </div>
+            <div class="icon text-primary opacity-25">
+                <i class="fas fa-compass"></i>
+            </div>
+            <span class="small-box-footer bg-secondary bg-opacity-25 p-2 d-block text-center text-white-50">
+                Hunter Aktif: <strong class="text-light"><?= $sesiHunter ?></strong>
+            </span>
         </div>
     </div>
 </div>

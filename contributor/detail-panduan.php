@@ -1,0 +1,123 @@
+<?php
+$id = $_GET['id'] ?? null;
+if (!$id) {
+    echo "<script>alert('ID Panduan tidak valid!'); window.location.assign('./?page=panduan-berburu');</script>";
+    exit;
+}
+
+$detail = $db->get('panduan_berburu', ['id' => $id]);
+if (!$detail) {
+    echo "<script>alert('Data panduan tidak ditemukan!'); window.location.assign('./?page=panduan-berburu');</script>";
+    exit;
+}
+
+$kategori = $detail['kategori'] ?? 'Umum';
+$badgeClass = 'bg-secondary';
+if ($kategori === 'Monster Hunt') {
+    $badgeClass = 'bg-danger';
+} elseif ($kategori === 'Mekanik Dasar') {
+    $badgeClass = 'bg-primary';
+} elseif ($kategori === 'Tips Pemula') {
+    $badgeClass = 'bg-success';
+}
+
+$namaMonster = trim($detail['nama_monster'] ?? '');
+$kelemahan = trim($detail['kelemahan_elemen'] ?? '');
+$isiPanduan = $detail['isi_panduan'];
+?>
+
+<main class="app-main">
+    <!--begin::App Content Header-->
+    <div class="app-content-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-sm-6">
+                    <h1 class="mb-0 fs-3 fw-bold text-warning">
+                        <i class="fas fa-book-open me-2"></i>Detail Panduan Berburu
+                    </h1>
+                </div>
+                <div class="col-sm-6 text-sm-end mt-2 mt-sm-0">
+                    <a href="./?page=panduan-berburu" class="btn btn-outline-light btn-sm">
+                        <i class="fas fa-arrow-left me-1"></i> Kembali ke Daftar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--end::App Content Header-->
+
+    <!--begin::App Content-->
+    <div class="app-content">
+        <div class="container-fluid">
+            <!-- Card Detail Panduan -->
+            <div class="card bg-dark text-white border-secondary shadow-sm mb-4" style="border-top: 3px solid #c59b27 !important;">
+                <div class="card-header border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h3 class="card-title mb-0 fw-bold text-warning">
+                        <i class="fas fa-compass me-2"></i><?= htmlspecialchars($detail['judul'] ?? '') ?>
+                    </h3>
+                    <span class="badge <?= htmlspecialchars($badgeClass) ?> px-3 py-2">
+                        <i class="fas fa-tag me-1"></i><?= htmlspecialchars($kategori) ?>
+                    </span>
+                </div>
+
+                <div class="card-body">
+                    <p class="text-white-50 small mb-3">
+                        <i class="fas fa-calendar-alt me-1 text-warning"></i>
+                        Dipublikasikan pada:
+                        <strong class="text-light"><?= htmlspecialchars($detail['tanggal'] ?? '') ?></strong>
+                        <?php if (!empty($detail['penulis'])): ?>
+                            <span class="mx-2">|</span>
+                            <i class="fas fa-user-check me-1 text-warning"></i>
+                            Penulis: <strong class="text-light"><?= htmlspecialchars($detail['penulis']) ?></strong>
+                        <?php endif; ?>
+                    </p>
+
+                    <?php if ($namaMonster !== '' || $kelemahan !== ''): ?>
+                        <div class="row g-2 mb-3">
+                            <?php if ($namaMonster !== ''): ?>
+                                <div class="col-md-6">
+                                    <div class="p-2 rounded bg-black bg-opacity-25 border border-secondary">
+                                        <small class="text-white-50 d-block">Target Monster</small>
+                                        <span class="fw-semibold text-warning">
+                                            <i class="fas fa-dragon me-1"></i><?= htmlspecialchars($namaMonster) ?>
+                                        </span>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if ($kelemahan !== ''): ?>
+                                <div class="col-md-6">
+                                    <div class="p-2 rounded bg-black bg-opacity-25 border border-secondary">
+                                        <small class="text-white-50 d-block">Kelemahan Elemen / Status</small>
+                                        <span class="fw-semibold text-info">
+                                            <i class="fas fa-bolt me-1"></i><?= htmlspecialchars($kelemahan) ?>
+                                        </span>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <hr class="border-secondary">
+
+                    <?php if (!empty($detail['gambar'])): ?>
+                        <div class="mb-4 text-center">
+                            <img
+                                src="../assets/img2/<?= htmlspecialchars(basename($detail['gambar'])) ?>"
+                                alt="<?= htmlspecialchars($detail['judul'] ?? 'Lampiran Panduan') ?>"
+                                class="img-fluid rounded border border-secondary"
+                                style="max-height: 420px; object-fit: contain;"
+                            >
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="fs-6 text-light" style="white-space: pre-line; line-height: 1.8;">
+                        <?= htmlspecialchars($isiPanduan) ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--end::Container-->
+    </div>
+    <!--end::App Content-->
+</main>

@@ -125,33 +125,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
         <!--begin::Container-->
         <div class="container-fluid">
 
-          <!--begin::Navbar Search-->
-          <form
-            class="navbar-search d-none d-xl-block ms-3"
-            role="search"
-            action="index.php"
-            method="GET"
-          >
-            <input type="hidden" name="page" value="guild-bulletin">
-            <label for="navbar-search-input" class="visually-hidden">Search</label>
-            <div class="navbar-search-field">
-              <input
-                type="search"
-                id="navbar-search-input"
-                name="q"
-                class="form-control"
-                placeholder="Cari taktik / build..."
-                value="<?= htmlspecialchars($_GET['q'] ?? ''); ?>"
-                autocomplete="off"
-              />
-              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </button>
-            </div>
-          </form>
-          <!--end::Navbar Search-->
-
-          <!--begin::End Navbar Links-->
+        <!--begin::End Navbar Links-->
           <ul class="navbar-nav ms-auto">
             <!--begin::Fullscreen Toggle-->
             <li class="nav-item">
@@ -223,17 +197,17 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
 
               <!-- Menu Pengumuman / Catatan Taktik -->
               <li class="nav-item">
-                <a href="index.php?page=pengumuman" class="nav-link <?php echo ($page == 'pengumuman') ? 'active' : ''; ?>">
+                <a href="index.php?page=panduan-berburu" class="nav-link <?php echo ($page == 'panduan-berburu') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-file-earmark-text"></i>
-                  <p>Catatan & Panduan</p>
+                  <p>Panduan Berburu</p>
                 </a>
               </li>
 
               <!-- Menu Tambah Data (Build / Monster) -->
               <li class="nav-item">
-                <a href="index.php?page=tambah_pengumuman" class="nav-link <?php echo ($page == 'tambah_pengumuman') ? 'active' : ''; ?>">
+                <a href="index.php?page=rekomendasi-build" class="nav-link <?php echo ($page == 'rekomendasi-build') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-plus-circle"></i>
-                  <p>Tambah Build / Data</p>
+                  <p>Rekomendasi Build</p>
                 </a>
               </li>
 

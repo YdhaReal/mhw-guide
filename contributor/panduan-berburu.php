@@ -17,7 +17,7 @@ $filterkategori = trim($_POST['kategori'] ?? '');
       <div class="row align-items-center">
         <div class="col-sm-6">
           <h1 class="mb-0 fs-3 fw-bold text-warning">
-            <i class="fas fa-book-open me-2"></i>Panduan Berburu
+            <i class="nav-icon bi bi-journal-bookmark"></i> Panduan Berburu
           </h1>
         </div>
         <div class="col-sm-6">

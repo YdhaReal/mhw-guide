@@ -197,7 +197,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
 
               <!-- Menu Manajemen User -->
               <li class="nav-item">
-                <a href="index.php?page=users" class="nav-link <?php echo ($page == 'users') ? 'active' : ''; ?>">
+                <a href="index.php?page=manajemen-user" class="nav-link <?php echo ($page == 'manajemen-user') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Manajemen User Guild</p>
                 </a>
@@ -205,17 +205,17 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
 
               <!-- Menu Kelola Data / Monster & Build -->
               <li class="nav-item">
-                <a href="index.php?page=pengumuman" class="nav-link <?php echo ($page == 'pengumuman') ? 'active' : ''; ?>">
+                <a href="index.php?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-journal-text"></i>
-                  <p>Arsip & Pengumuman</p>
+                  <p>Guild Bulletin</p>
                 </a>
               </li>
 
               <!-- Menu Tambah Data / Entri -->
               <li class="nav-item">
-                <a href="index.php?page=tambah_pengumuman" class="nav-link <?php echo ($page == 'tambah_pengumuman') ? 'active' : ''; ?>">
+                <a href="index.php?page=moderasi-konten" class="nav-link <?php echo ($page == 'moderasi-konten') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-plus-square"></i>
-                  <p>Entri Data Baru</p>
+                  <p>Moderasi Konten</p>
                 </a>
               </li>
             </ul>

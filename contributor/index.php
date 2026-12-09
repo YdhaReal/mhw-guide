@@ -143,7 +143,7 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
             <!--begin::User Menu Dropdown-->
 <li class="nav-item dropdown user-menu">
   <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-    <i class="fas fa-shield-alt text-warning me-1"></i>
+    <i class="fas fa-user-astronaut text-warning me-1"></i>
     <!-- Menggunakan session user secara dinamis -->
     <span class="d-none d-xl-inline"><?= htmlspecialchars($_SESSION['user']); ?></span>
   </a>
@@ -190,34 +190,35 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
               <!-- Menu Dashboard -->
               <li class="nav-item">
                 <a href="index.php?page=dashboard" class="nav-link <?php echo ($page == 'dashboard') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer2"></i>
                   <p>Dashboard Guild</p>
                 </a>
-              </li>  
+              </li>
 
-              <!-- Menu Pengumuman / Catatan Taktik -->
+              <!-- Menu Guild Bulletin -->
+              <li class="nav-item">
+                <a href="index.php?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
+                  <i class="nav-icon bi bi-megaphone"></i>
+                  <p>Guild Bulletin</p>
+                </a>
+              </li>
+
+              <!-- Menu Panduan Berburu -->
               <li class="nav-item">
                 <a href="index.php?page=panduan-berburu" class="nav-link <?php echo ($page == 'panduan-berburu') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-journal-bookmark"></i>
                   <p>Panduan Berburu</p>
                 </a>
               </li>
 
-              <!-- Menu Tambah Data (Build / Monster) -->
+              <!-- Menu Rekomendasi Build -->
               <li class="nav-item">
                 <a href="index.php?page=rekomendasi-build" class="nav-link <?php echo ($page == 'rekomendasi-build') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-plus-circle"></i>
+                  <i class="nav-icon bi bi-shield-shaded"></i>
                   <p>Rekomendasi Build</p>
                 </a>
               </li>
-
-              <!-- Menu Tambah Data (Build / Monster) -->
-              <li class="nav-item">
-                <a href="index.php?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-plus-circle"></i>
-                  <p>Guild Bulletin</p>
-                </a>
-              </li>
+              
             </ul>
           </nav>
         </div>

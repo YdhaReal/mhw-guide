@@ -190,28 +190,31 @@ $page = isset($_GET['page']) ? $_GET['page'] : 'dashboard';
               <!-- Menu Dashboard -->
               <li class="nav-item">
                 <a href="./?page=dashboard" class="nav-link <?php echo ($page == 'dashboard') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer2"></i>
                   <p>Dashboard Guild</p>
                 </a>
-              </li>  
+              </li>
 
               <!-- Menu Pengumuman / Panduan -->
               <li class="nav-item">
                 <a href="./?page=guild-bulletin" class="nav-link <?php echo ($page == 'guild-bulletin') ? 'active' : ''; ?>">
                   <i class="nav-icon bi bi-megaphone"></i>
-                  <p>Berita & Pengumuman</p>
+                  <p>Guild Bulletin</p>
                 </a>
               </li>
+
               <!-- Panduan Berburu -->
-               <li class="nav-item">
+              <li class="nav-item">
                 <a href="./?page=panduan-berburu" class="nav-link <?php echo ($page == 'panduan-berburu') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-megaphone"></i>
+                  <i class="nav-icon bi bi-journal-bookmark"></i>
                   <p>Panduan Berburu</p>
                 </a>
               </li>
+
+              <!-- Rekomendasi Build -->
               <li class="nav-item">
                 <a href="./?page=rekomendasi-build" class="nav-link <?php echo ($page == 'rekomendasi-build') ? 'active' : ''; ?>">
-                  <i class="nav-icon bi bi-megaphone"></i>
+                  <i class="nav-icon bi bi-shield-shaded"></i>
                   <p>Rekomendasi Build</p>
                 </a>
               </li>

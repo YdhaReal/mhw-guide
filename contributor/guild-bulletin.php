@@ -18,7 +18,7 @@ $tcari = $_POST['tcari'] ?? '';
       <div class="row align-items-center">
         <div class="col-sm-6">
           <h1 class="mb-0 fs-3 fw-bold text-warning">
-            <i class="fas fa-scroll me-2"></i>Guild Bulletin
+            <i class="nav-icon bi bi-megaphone"></i> Guild Bulletin
           </h1>
         </div>
         <div class="col-sm-6">
@@ -91,7 +91,8 @@ $tcari = $_POST['tcari'] ?? '';
                   <thead>
                     <tr class="text-warning">
                       <th style="width: 70px;">No</th>
-                      <th>Judul Bulletin</th> 
+                      <th>Judul Bulletin</th>
+                      <th style="width: 130px;">Status</th>
                       <th style="width: 245px;" class="text-center">Opsi</th>
                     </tr>
                   </thead>
@@ -109,9 +110,20 @@ $tcari = $_POST['tcari'] ?? '';
                       $n++;
                       $id = (int) $d['id'];
                       $judul = htmlspecialchars($d['judul']);
+                      $status = strtolower((string) ($d['status'] ?? 'aktif'));
+
+                      if ($status === 'pinned') {
+                        $tag = "<span class='badge bg-warning text-dark'>PINNED</span>";
+                      } elseif ($status === 'arsip') {
+                        $tag = "<span class='badge bg-secondary text-white'>ARSIP</span>";
+                      } else {
+                        $tag = "<span class='badge bg-success text-white'>AKTIF</span>";
+                      }
+
                       echo "<tr>
                         <td>{$n}</td>
                         <td class='fw-medium text-light'>{$judul}</td>
+                        <td>{$tag}</td>
                         <td class='text-center'>
                         <a href='./?page=detail-bulletin&id={$id}'class='btn btn-sm btn-info text-white me-1' title='Lihat Detail & Tanggapan'>
                         <i class='fas fa-eye'></i> Detail
@@ -129,7 +141,7 @@ $tcari = $_POST['tcari'] ?? '';
                     if ($n == 0) {
                       $safeKeyword = htmlspecialchars($tcari);
                       echo "<tr>
-                        <td colspan='3' class='text-center py-3 text-light'>
+                        <td colspan='4' class='text-center py-3 text-light'>
                           Tidak ditemukan data berdasarkan kata kunci <span class='text-danger fw-semibold'>{$safeKeyword}</span>
                         </td>
                       </tr>";

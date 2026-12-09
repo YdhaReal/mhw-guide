@@ -12,42 +12,28 @@ switch ($page) {
         }
         break;
 
-    case 'pengumuman':
-        if (file_exists("pengumuman.php")) {
-            include "pengumuman.php";
+    case 'manajemen-user':
+        if (file_exists("manajemen-user.php")) {
+            include "manajemen-user.php";
         } else {
-            echo "<div class='alert alert-warning'>File pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File manajemen-user.php belum ada.</div>";
         }
         break;
-    case 'tambah_pengumuman':
-        if (file_exists("tambah_pengumuman.php")) {
-            include "tambah_pengumuman.php";
+    case 'guild-bulletin':
+        if (file_exists("guild-bulletin.php")) {
+            include "guild-bulletin.php";
         } else {
-            echo "<div class='alert alert-warning'>File tambah_pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File guild-bulletin.php belum ada.</div>";
         }
         break;
-    case 'edit-pengumuman':
-        if (file_exists("edit-pengumuman.php")) {
-            include "edit-pengumuman.php";
+    case 'moderasi-konten':
+        if (file_exists("moderasi-konten.php")) {
+            include "moderasi-konten.php";
         } else {
-            echo "<div class='alert alert-warning'>File edit-pengumuman.php belum ada.</div>";
+            echo "<div class='alert alert-warning'>File moderasi-konten.php belum ada.</div>";
         }
         break;
-    case 'hapus-pengumuman':
-        if (file_exists("hapus-pengumuman.php")) {
-            include "hapus-pengumuman.php";
-        } else {
-            echo "<div class='alert alert-warning'>File hapus-pengumuman.php belum ada.</div>";
-        }
-        break;
-         case 'detail-pengumuman':
-        if (file_exists("detail-pengumuman.php")) {
-            include "detail-pengumuman.php";
-        } else {
-            echo "<div class='alert alert-warning'>File detail-pengumuman.php belum ada.</div>";
-        }
-        break;
-
+   
     default:
         echo "<div class='alert alert-danger'><h3>404</h3> Halaman tidak ditemukan.</div>";
         break;

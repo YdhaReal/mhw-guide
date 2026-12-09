@@ -38,6 +38,8 @@ $namaMonster = trim($detail['nama_monster'] ?? '');
 $kelemahan = trim($detail['kelemahan_elemen'] ?? '');
 $penulis = trim($detail['penulis'] ?? '');
 $isiPanduan = $detail['isi_panduan'] ?? ($detail['isi'] ?? '');
+
+$daftar_tanggapan = $db->getWhere('tanggapan_panduan', ['panduan_id' => $id]);
 ?>
 
 <main class="app-main">
@@ -69,79 +71,162 @@ $isiPanduan = $detail['isi_panduan'] ?? ($detail['isi'] ?? '');
         <!--begin::Container-->
         <div class="container-fluid">
             <!-- Card Detail Panduan -->
-            <div class="card bg-dark text-white border-secondary shadow-sm mb-4" style="border-top: 3px solid #c59b27 !important;">
-                <div class="card-header border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
-                    <h3 class="card-title mb-0 fw-bold text-warning">
-                        <i class="bi bi-compass-fill me-2"></i><?= htmlspecialchars($detail['judul'] ?? '') ?>
-                    </h3>
-                    <span class="badge <?= htmlspecialchars($badgeClass) ?> px-3 py-2 fs-6 fw-semibold">
-                        <i class="bi <?= htmlspecialchars($kategoriIcon) ?> me-1"></i><?= htmlspecialchars($kategori) ?>
-                    </span>
-                </div>
-
-                <div class="card-body">
-                    <!-- Metadata Penulis & Tanggal -->
-                    <div class="d-flex flex-wrap align-items-center gap-3 text-white-50 small mb-3">
-                        <span>
-                            <i class="bi bi-calendar-event me-1 text-warning"></i>
-                            Dipublikasikan:
-                            <strong class="text-light"><?= htmlspecialchars($detail['tanggal'] ?? '-') ?></strong>
-                        </span>
-                        <?php if ($penulis !== ''): ?>
-                            <span>
-                                <i class="bi bi-person-badge-fill me-1 text-warning"></i>
-                                Penulis:
-                                <strong class="text-warning"><?= htmlspecialchars($penulis) ?></strong>
+            <div class="row">
+                <div class="col-12">
+                    <div class="card bg-dark text-white border-secondary shadow-sm mb-4" style="border-top: 3px solid #c59b27 !important;">
+                        <div class="card-header border-secondary d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <h3 class="card-title mb-0 fw-bold text-warning">
+                                <i class="bi bi-compass-fill me-2"></i><?= htmlspecialchars($detail['judul'] ?? '') ?>
+                            </h3>
+                            <span class="badge <?= htmlspecialchars($badgeClass) ?> px-3 py-2 fs-6 fw-semibold">
+                                <i class="bi <?= htmlspecialchars($kategoriIcon) ?> me-1"></i><?= htmlspecialchars($kategori) ?>
                             </span>
-                        <?php endif; ?>
+                        </div>
+
+                        <div class="card-body">
+                            <!-- Metadata Penulis & Tanggal -->
+                            <div class="d-flex flex-wrap align-items-center gap-3 text-white-50 small mb-3">
+                                <span>
+                                    <i class="bi bi-calendar-event me-1 text-warning"></i>
+                                    Dipublikasikan:
+                                    <strong class="text-light"><?= htmlspecialchars($detail['tanggal'] ?? '-') ?></strong>
+                                </span>
+                                <?php if ($penulis !== ''): ?>
+                                    <span>
+                                        <i class="bi bi-person-badge-fill me-1 text-warning"></i>
+                                        Penulis:
+                                        <strong class="text-warning"><?= htmlspecialchars($penulis) ?></strong>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
+
+                            <!-- Panel Informasi Monster & Kelemahan -->
+                            <?php if ($namaMonster !== '' || $kelemahan !== ''): ?>
+                                <div class="row g-3 mb-4">
+                                    <?php if ($namaMonster !== ''): ?>
+                                        <div class="col-md-6">
+                                            <div class="p-3 rounded bg-black bg-opacity-50 border border-warning border-opacity-50 h-100">
+                                                <div class="text-uppercase small text-white-50 fw-semibold mb-1">
+                                                    <i class="bi bi-bullseye me-1 text-danger"></i>Target Monster
+                                                </div>
+                                                <div class="fs-5 fw-bold text-warning">
+                                                    <?= htmlspecialchars($namaMonster) ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+
+                                    <?php if ($kelemahan !== ''): ?>
+                                        <div class="col-md-6">
+                                            <div class="p-3 rounded bg-black bg-opacity-50 border border-info border-opacity-50 h-100">
+                                                <div class="text-uppercase small text-white-50 fw-semibold mb-1">
+                                                    <i class="bi bi-lightning-charge-fill me-1 text-info"></i>Kelemahan Elemen / Status
+                                                </div>
+                                                <div class="fs-5 fw-bold text-info">
+                                                    <?= htmlspecialchars($kelemahan) ?>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <hr class="border-secondary">
+
+                            <?php if (!empty($detail['gambar'])): ?>
+                                <div class="mb-4 text-center">
+                                    <img
+                                        src="../assets/img2/<?= htmlspecialchars(basename($detail['gambar'])) ?>"
+                                        alt="<?= htmlspecialchars($detail['judul'] ?? 'Ilustrasi Panduan') ?>"
+                                        class="img-fluid rounded border border-secondary shadow-sm"
+                                        style="max-height: 420px; object-fit: contain;"
+                                    >
+                                </div>
+                            <?php endif; ?>
+
+                            <div class="fs-6 text-light" style="white-space: pre-line; line-height: 1.85;">
+                                <?= htmlspecialchars($isiPanduan) ?>
+                            </div>
+                        </div>
                     </div>
+                </div>
+            </div>
 
-                    <!-- Panel Informasi Monster & Kelemahan -->
-                    <?php if ($namaMonster !== '' || $kelemahan !== ''): ?>
-                        <div class="row g-3 mb-4">
-                            <?php if ($namaMonster !== ''): ?>
-                                <div class="col-md-6">
-                                    <div class="p-3 rounded bg-black bg-opacity-50 border border-warning border-opacity-50 h-100">
-                                        <div class="text-uppercase small text-white-50 fw-semibold mb-1">
-                                            <i class="bi bi-bullseye me-1 text-danger"></i>Target Monster
+            <!-- Daftar Tanggapan -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+                        <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+                            <h3 class="card-title mb-0 fs-5 fw-bold text-warning">
+                                <i class="bi bi-chat-dots me-2"></i>Tanggapan & Diskusi
+                            </h3>
+                            <span class="badge text-bg-secondary">
+                                <?= is_array($daftar_tanggapan) ? count($daftar_tanggapan) : 0; ?> Tanggapan
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <?php if (!empty($daftar_tanggapan)): ?>
+                                <div class="d-flex flex-column gap-3">
+                                    <?php foreach ($daftar_tanggapan as $tanggapan): ?>
+                                        <div class="p-3 rounded border border-secondary bg-black bg-opacity-25">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <strong class="text-warning">
+                                                    <i class="bi bi-person-circle me-1"></i>
+                                                    <?= htmlspecialchars($tanggapan['nama_hunter'] ?? 'Anonymous Hunter'); ?>
+                                                </strong>
+                                                <small class="text-white-50">
+                                                    <i class="bi bi-clock me-1"></i>
+                                                    <?= htmlspecialchars($tanggapan['tanggal'] ?? ''); ?>
+                                                </small>
+                                            </div>
+                                            <p class="mb-0 text-light" style="white-space: pre-line;">
+                                                <?= htmlspecialchars($tanggapan['pesan'] ?? ''); ?>
+                                            </p>
                                         </div>
-                                        <div class="fs-5 fw-bold text-warning">
-                                            <?= htmlspecialchars($namaMonster) ?>
-                                        </div>
-                                    </div>
+                                    <?php endforeach; ?>
                                 </div>
-                            <?php endif; ?>
-
-                            <?php if ($kelemahan !== ''): ?>
-                                <div class="col-md-6">
-                                    <div class="p-3 rounded bg-black bg-opacity-50 border border-info border-opacity-50 h-100">
-                                        <div class="text-uppercase small text-white-50 fw-semibold mb-1">
-                                            <i class="bi bi-lightning-charge-fill me-1 text-info"></i>Kelemahan Elemen / Status
-                                        </div>
-                                        <div class="fs-5 fw-bold text-info">
-                                            <?= htmlspecialchars($kelemahan) ?>
-                                        </div>
-                                    </div>
-                                </div>
+                            <?php else: ?>
+                                <p class="text-white-50 text-center py-3 mb-0">
+                                    Belum ada tanggapan untuk panduan ini. Jadilah yang pertama memberikan tanggapan!
+                                </p>
                             <?php endif; ?>
                         </div>
-                    <?php endif; ?>
+                    </div>
+                </div>
+            </div>
 
-                    <hr class="border-secondary">
-
-                    <?php if (!empty($detail['gambar'])): ?>
-                        <div class="mb-4 text-center">
-                            <img
-                                src="../assets/img2/<?= htmlspecialchars(basename($detail['gambar'])) ?>"
-                                alt="<?= htmlspecialchars($detail['judul'] ?? 'Ilustrasi Panduan') ?>"
-                                class="img-fluid rounded border border-secondary shadow-sm"
-                                style="max-height: 420px; object-fit: contain;"
-                            >
+            <!-- Form Kirim Tanggapan -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+                        <div class="card-header border-secondary">
+                            <h3 class="card-title mb-0 fs-5 fw-bold text-warning">
+                                <i class="bi bi-send me-2"></i>Kirim Tanggapan / Pertanyaan
+                            </h3>
                         </div>
-                    <?php endif; ?>
+                        <form action="proses-tanggapan-panduan.php" method="POST">
+                            <div class="card-body">
+                                <!-- ID Panduan diambil secara dinamis dari database -->
+                                <input type="hidden" name="panduan_id" value="<?= (int) $detail['id']; ?>">
 
-                    <div class="fs-6 text-light" style="white-space: pre-line; line-height: 1.85;">
-                        <?= htmlspecialchars($isiPanduan) ?>
+                                <div class="mb-3">
+                                    <label for="tanggapan" class="form-label text-light">Tanggapan Anda</label>
+                                    <textarea
+                                        name="pesan"
+                                        id="tanggapan"
+                                        class="form-control bg-dark text-white border-secondary"
+                                        rows="3"
+                                        placeholder="Tulis tanggapan atau pertanyaan terkait panduan ini..."
+                                        required
+                                    ></textarea>
+                                </div>
+                            </div>
+                            <div class="card-footer border-secondary">
+                                <button type="submit" name="kirim_tanggapan" class="btn btn-warning text-dark fw-semibold">
+                                    <i class="bi bi-send me-1"></i> Kirim Tanggapan
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>

@@ -220,6 +220,11 @@ if (isset($_SESSION['login'])) {
           </form>
         </div>
         <!-- /.login-card-body -->
+        <div class="text-center mt-3">
+            <a href="register.php" class="text-warning small text-decoration-none">
+              <i class="fas fa-user-plus me-1"></i> Belum punya akun? Daftar Hunter baru
+            </a>
+          </div>
       </div>
     </main>
     <!-- /.login-box -->

@@ -102,7 +102,7 @@ $daftar_tanggapan = $db->getWhere('tanggapan_bulletin', ['bulletin_id' => $id]) 
                     <?php else: ?>
                         <div class="text-center text-white-50 py-4">
                             <i class="fas fa-comment-slash fa-2x d-block mb-2 text-secondary"></i>
-                            Belum ada tanggapan untuk bulletin ini.
+                            Belum ada tanggapan dari hunter.
                         </div>
                     <?php endif; ?>
                 </div>

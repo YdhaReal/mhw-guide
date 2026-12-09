@@ -1,30 +1,25 @@
 <?php
-$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+$id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 if ($id <= 0) {
     echo "<script>alert('ID Build tidak valid!'); window.location.assign('./?page=rekomendasi-build');</script>";
     exit;
 }
 
-$detail = $db->get('rekomendasi_build', ['id' => $id]);
+$detail = $db->get('rekomendasi_build', ['id' =>$id]);
 if (!$detail) {
     echo "<script>alert('Data build tidak ditemukan!'); window.location.assign('./?page=rekomendasi-build');</script>";
     exit;
 }
 
 $kategori = trim($detail['kategori'] ?? 'Meta DPS');
-if ($kategori === '') {
-    $kategori = 'Meta DPS';
+if ($kategori === '') {$kategori = 'Meta DPS';
 }
 
 $badgeClass = 'bg-secondary';
-if (strcasecmp($kategori, 'Meta DPS') === 0) {
-    $badgeClass = 'bg-danger';
-} elseif (strcasecmp($kategori, 'Comfort Build') === 0) {
-    $badgeClass = 'bg-success';
-} elseif (strcasecmp($kategori, 'Progression') === 0) {
-    $badgeClass = 'bg-primary';
-} elseif (strcasecmp($kategori, 'Support') === 0) {
-    $badgeClass = 'bg-info text-dark';
+if (strcasecmp($kategori, 'Meta DPS') === 0) {$badgeClass = 'bg-danger';
+} elseif (strcasecmp($kategori, 'Comfort Build') === 0) {$badgeClass = 'bg-success';
+} elseif (strcasecmp($kategori, 'Progression') === 0) {$badgeClass = 'bg-primary';
+} elseif (strcasecmp($kategori, 'Support') === 0) {$badgeClass = 'bg-info text-dark';
 }
 
 $slots = [
@@ -37,8 +32,7 @@ $slots = [
     'Charm'  => $detail['charm'] ?? ''
 ];
 
-$skillUtama = trim($detail['skill_utama'] ?? '');
-$catatanBuild = $detail['catatan_build'] ?? '';
+$skillUtama = trim($detail['skill_utama'] ?? '');$catatanBuild = $detail['catatan_build'] ?? '';$daftar_tanggapan = $db->getWhere('tanggapan_build', ['build_id' =>$id]) ?? [];
 ?>
 
 <main class="app-main">
@@ -89,9 +83,9 @@ $catatanBuild = $detail['catatan_build'] ?? '';
 
                     <!-- Komposisi Gear Per Bagian -->
                     <div class="row g-2 mb-3">
-                        <?php foreach ($slots as $labelSlot => $nilaiSlot): ?>
+                        <?php foreach ($slots as $labelSlot =>$nilaiSlot): ?>
                             <?php
-                            $isiSlot = trim((string) $nilaiSlot);
+                            $isiSlot = trim((string)$nilaiSlot);
                             $isWeapon = ($labelSlot === 'Weapon');
                             ?>
                             <div class="col-md-6 col-lg-4">
@@ -132,6 +126,40 @@ $catatanBuild = $detail['catatan_build'] ?? '';
                     <div class="fs-6 text-light" style="white-space: pre-line; line-height: 1.8;">
                         <?= htmlspecialchars($catatanBuild) ?>
                     </div>
+                </div>
+            </div>
+
+            <!-- Card Daftar Tanggapan -->
+            <div class="card bg-dark text-white border-secondary shadow-sm mb-4">
+                <div class="card-header border-secondary d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 text-light">
+                        <i class="fas fa-comments me-2 text-warning"></i>Tanggapan / Catatan Hunter
+                        <span class="badge bg-warning text-dark ms-2"><?= count($daftar_tanggapan) ?></span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <?php if (!empty($daftar_tanggapan)): ?>
+                        <?php foreach ($daftar_tanggapan as$tanggapan): ?>
+                            <div class="d-flex flex-column border-bottom border-secondary mb-3 pb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <strong class="text-warning">
+                                        <i class="fas fa-user-shield me-1"></i><?= htmlspecialchars($tanggapan['nama_hunter'] ?? 'Anonymous Hunter') ?>
+                                    </strong>
+                                    <small class="text-white-50">
+                                        <i class="fas fa-clock me-1"></i><?= htmlspecialchars($tanggapan['tanggal'] ?? '') ?>
+                                    </small>
+                                </div>
+                                <p class="mb-0 text-light" style="white-space: pre-line;">
+                                    <?= htmlspecialchars($tanggapan['pesan'] ?? '') ?>
+                                </p>
+                            </div>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="text-center text-white-50 py-4">
+                            <i class="fas fa-comment-slash fa-2x d-block mb-2 text-secondary"></i>
+                            Belum ada tanggapan dari hunter.
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

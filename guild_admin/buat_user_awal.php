@@ -1,4 +1,4 @@
-<?php
+<?php//menambahkan user secara manual dalam kode program, tidak digunakan pada program utama. hanya menambahkan user awal
 require_once "../auth.php";
 wajibRole(['guild_admin']);
 /*

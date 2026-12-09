@@ -6,15 +6,18 @@ $db = new Database();
 // Tangkap keyword pencarian dari URL (jika ada)
 $keyword = $_GET['q'] ?? '';
 
+// Urutan prioritas: pinned di atas, lalu aktif, lalu arsip, kemudian id terbaru
+$orderBySql = "CASE LOWER(COALESCE(status, 'aktif')) WHEN 'pinned' THEN 1 WHEN 'aktif' THEN 2 WHEN 'arsip' THEN 3 ELSE 4 END, id DESC";
+
 if (!empty($keyword)) {
     // Escape string sederhana untuk mencegah error kutip pada query SQL mentah
     $keyword_safe = addslashes($keyword);
-    
+
     // Gunakan method sql() yang sudah pasti ada di class Database
-    $data_pengumuman = $db->sql("SELECT * FROM guild_bulletin WHERE judul LIKE '%$keyword_safe%' OR isi LIKE '%$keyword_safe%' ORDER BY id DESC");
+    $data_pengumuman = $db->sql("SELECT * FROM guild_bulletin WHERE judul LIKE '%$keyword_safe%' OR isi LIKE '%$keyword_safe%' ORDER BY $orderBySql");
 } else {
-    // Jika tidak sedang mencari, tampilkan semua pengumuman
-    $data_pengumuman = $db->sql("SELECT * FROM guild_bulletin ORDER BY id DESC");
+    // Jika tidak sedang mencari, tampilkan semua pengumuman sesuai urutan prioritas
+    $data_pengumuman = $db->sql("SELECT * FROM guild_bulletin ORDER BY $orderBySql");
 }
 ?>
 <main class="app-main">
@@ -26,7 +29,7 @@ if (!empty($keyword)) {
             <div class="row align-items-center">
                 <div class="col-sm-6">
                     <h1 class="mb-0 fs-3 fw-bold text-warning">
-                        <i class="bi bi-megaphone-fill me-2"></i>Daftar Pengumuman
+                        <i class="bi bi-megaphone-fill me-2"></i>Daftar Bulletin
                     </h1>
                 </div>
                 <div class="col-sm-6 text-sm-end mt-2 mt-sm-0">
@@ -89,24 +92,50 @@ if (!empty($keyword)) {
                 <div class="row g-3">
                     <?php foreach ($data_pengumuman as $row): ?>
                         <?php
+                        $status_raw = strtolower((string) ($row['status'] ?? 'aktif'));
+                        $is_pinned  = ($status_raw === 'pinned');
+                        $is_arsip   = ($status_raw === 'arsip');
+
+                        if ($is_pinned) {
+                            $card_class  = 'border-warning';
+                            $border_top  = '4px solid #ffc107 !important';
+                            $badge_class = 'bg-warning text-dark';
+                            $badge_label = '<i class="bi bi-pin-angle-fill me-1"></i>PINNED';
+                        } elseif ($is_arsip) {
+                            $card_class  = 'border-secondary opacity-75';
+                            $border_top  = '3px solid #6c757d !important';
+                            $badge_class = 'bg-secondary text-white';
+                            $badge_label = '<i class="bi bi-archive me-1"></i>ARSIP';
+                        } else {
+                            $card_class  = 'border-secondary';
+                            $border_top  = '3px solid #c59b27 !important';
+                            $badge_class = 'bg-success text-white';
+                            $badge_label = '<i class="bi bi-check-circle me-1"></i>AKTIF';
+                        }
+
                         $isi_teks = (string) ($row['isi'] ?? '');
                         $cuplikan = mb_strlen($isi_teks) > 140
                             ? mb_substr($isi_teks, 0, 140) . '...'
                             : $isi_teks;
                         ?>
                         <div class="col-12 col-md-6">
-                            <div class="card h-100 bg-dark text-white border-secondary shadow-sm" style="border-top: 3px solid #c59b27 !important;">
+                            <div class="card h-100 bg-dark text-white <?= $card_class; ?> shadow-sm" style="border-top: <?= $border_top; ?>">
                                 <div class="card-body d-flex flex-column">
+                                    <!-- Badge Status + Tanggal Publikasi -->
+                                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                        <span class="badge <?= $badge_class; ?> fw-semibold">
+                                            <?= $badge_label; ?>
+                                        </span>
+                                        <div class="text-white-50 small">
+                                            <i class="bi bi-calendar-event me-1"></i>
+                                            <?= htmlspecialchars($row['tanggal']); ?>
+                                        </div>
+                                    </div>
+
                                     <!-- Judul -->
                                     <h5 class="card-title fw-bold text-warning mb-2">
                                         <?= htmlspecialchars($row['judul']); ?>
                                     </h5>
-
-                                    <!-- Tanggal Publikasi -->
-                                    <div class="text-white-50 small mb-3">
-                                        <i class="bi bi-calendar-event me-1"></i>
-                                        <?= htmlspecialchars($row['tanggal']); ?>
-                                    </div>
 
                                     <!-- Cuplikan Isi -->
                                     <p class="card-text text-light mb-4 flex-grow-1" style="white-space: pre-line;">

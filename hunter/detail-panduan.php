@@ -134,13 +134,34 @@ $daftar_tanggapan = $db->getWhere('tanggapan_panduan', ['panduan_id' => $id]);
                             <hr class="border-secondary">
 
                             <?php if (!empty($detail['gambar'])): ?>
+                                <?php
+                                $srcGambar = '../assets/img2/' . basename($detail['gambar']);
+                                $altGambar = htmlspecialchars($detail['judul'] ?? 'Ilustrasi Panduan', ENT_QUOTES, 'UTF-8');
+                                ?>
                                 <div class="mb-4 text-center">
                                     <img
-                                        src="../assets/img2/<?= htmlspecialchars(basename($detail['gambar'])) ?>"
-                                        alt="<?= htmlspecialchars($detail['judul'] ?? 'Ilustrasi Panduan') ?>"
+                                        src="<?= htmlspecialchars($srcGambar, ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= $altGambar ?>"
                                         class="img-fluid rounded border border-secondary shadow-sm"
-                                        style="max-height: 420px; object-fit: contain;"
+                                        style="max-height: 420px; object-fit: contain; cursor: zoom-in;"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#modalGambarFull"
+                                        onclick="document.getElementById('imgFull').src = this.src; document.getElementById('imgFull').alt = this.alt;"
                                     >
+                                </div>
+
+                                <div class="modal fade" id="modalGambarFull" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-fullscreen">
+                                        <div class="modal-content bg-dark border-0">
+                                            <div class="modal-header border-secondary py-2">
+                                                <h6 class="modal-title text-warning mb-0"><?= $altGambar ?></h6>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                                            </div>
+                                            <div class="modal-body d-flex align-items-center justify-content-center p-2">
+                                                <img id="imgFull" src="" alt="" class="img-fluid" style="max-height: 92vh; object-fit: contain;">
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             <?php endif; ?>
 

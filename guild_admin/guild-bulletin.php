@@ -32,18 +32,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['ubah_status_bulletin'
     exit;
 }
 
-// Hapus bulletin yang ditarik / kedaluwarsa
+// Hapus bulletin beserta tanggapannya
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_bulletin'])) {
-    $idBulletin = trim($_POST['id_bulletin'] ?? '');
+    $idBulletin = (int) ($_POST['id_bulletin'] ?? 0);
 
-    if ($idBulletin === '') {
+    if ($idBulletin <= 0) {
         echo "<script>alert('ID bulletin tidak valid!'); window.location='index.php?page=guild-bulletin';</script>";
         exit;
     }
 
+    // Hapus semua tanggapan milik bulletin ini terlebih dahulu
+    $db->del('tanggapan_bulletin', ['bulletin_id' => $idBulletin]);
+
     $deleted = $db->del('guild_bulletin', ['id' => $idBulletin]);
     if ($deleted) {
-        echo "<script>alert('Bulletin berhasil dihapus dari papan guild.'); window.location='index.php?page=guild-bulletin';</script>";
+        echo "<script>alert('Bulletin beserta tanggapannya berhasil dihapus dari papan guild.'); window.location='index.php?page=guild-bulletin';</script>";
     } else {
         echo "<script>alert('Gagal menghapus bulletin!'); window.location='index.php?page=guild-bulletin';</script>";
     }

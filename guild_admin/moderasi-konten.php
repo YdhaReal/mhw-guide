@@ -5,24 +5,38 @@ $db = new Database();
 require_once "../auth.php";
 wajibRole(['guild_admin']);
 
-// Hapus panduan berburu
+// Hapus panduan berburu beserta tanggapannya
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_panduan'])) {
-    $idTarget = trim($_POST['id_target'] ?? '');
-    if ($idTarget !== '' && $db->del('panduan_berburu', ['id' => $idTarget])) {
-        echo "<script>alert('Panduan berburu berhasil dihapus.'); window.location='index.php?page=moderasi-konten';</script>";
+    $idTarget = (int) ($_POST['id_target'] ?? 0);
+    if ($idTarget > 0) {
+        // Hapus tanggapan terkait dulu jika FK tidak memakai ON DELETE CASCADE
+        $db->del('tanggapan_panduan', ['panduan_id' => $idTarget]);
+
+        if ($db->del('panduan_berburu', ['id' => $idTarget])) {
+            echo "<script>alert('Panduan berburu beserta tanggapannya berhasil dihapus.'); window.location='index.php?page=moderasi-konten';</script>";
+        } else {
+            echo "<script>alert('Gagal menghapus panduan berburu!'); window.location='index.php?page=moderasi-konten';</script>";
+        }
     } else {
-        echo "<script>alert('Gagal menghapus panduan berburu!'); window.location='index.php?page=moderasi-konten';</script>";
+        echo "<script>alert('ID panduan tidak valid!'); window.location='index.php?page=moderasi-konten';</script>";
     }
     exit;
 }
 
-// Hapus rekomendasi build
+// Hapus rekomendasi build beserta tanggapannya
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hapus_build'])) {
-    $idTarget = trim($_POST['id_target'] ?? '');
-    if ($idTarget !== '' && $db->del('rekomendasi_build', ['id' => $idTarget])) {
-        echo "<script>alert('Rekomendasi build berhasil dihapus.'); window.location='index.php?page=moderasi-konten';</script>";
+    $idTarget = (int) ($_POST['id_target'] ?? 0);
+    if ($idTarget > 0) {
+        // Hapus tanggapan terkait dulu jika FK tidak memakai ON DELETE CASCADE
+        $db->del('tanggapan_build', ['build_id' => $idTarget]);
+
+        if ($db->del('rekomendasi_build', ['id' => $idTarget])) {
+            echo "<script>alert('Rekomendasi build beserta tanggapannya berhasil dihapus.'); window.location='index.php?page=moderasi-konten';</script>";
+        } else {
+            echo "<script>alert('Gagal menghapus rekomendasi build!'); window.location='index.php?page=moderasi-konten';</script>";
+        }
     } else {
-        echo "<script>alert('Gagal menghapus rekomendasi build!'); window.location='index.php?page=moderasi-konten';</script>";
+        echo "<script>alert('ID build tidak valid!'); window.location='index.php?page=moderasi-konten';</script>";
     }
     exit;
 }
